@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;family=Archivo:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #120D09; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    * { box-sizing: border-box; }
+    ::selection { background: #7B2D26; color: #F3EDE2; }
+    input::placeholder { color: #8A7B6B; }
+    image-slot { display: block; width: 100%; height: 100%; }
+    @keyframes cc-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes cc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+    @media (max-width: 980px) {
+      [data-nav-links] { display: none !important; }
+      [data-split] { grid-template-columns: 1fr !important; }
+      [data-loop-grid] { grid-template-columns: 1fr !important; }
+      [data-loop-sticky] { position: relative !important; top: 0 !important; }
+      [data-section] { padding-left: 24px !important; padding-right: 24px !important; }
+      [data-shop-grid] { grid-template-columns: 1fr !important; }
+      [data-causes-grid] { grid-template-columns: 1fr 1fr !important; }
+      [data-counters] { grid-template-columns: 1fr 1fr !important; }
+      [data-proof-grid] { grid-template-columns: 1fr !important; }
+      [data-faq-grid] { grid-template-columns: 1fr !important; }
+      [data-footer-grid] { flex-direction: column !important; gap: 40px !important; }
+    }
+    @media (max-width: 560px) {
+      [data-causes-grid] { grid-template-columns: 1fr !important; }
+      [data-counters] { grid-template-columns: 1fr !important; }
+      [data-cta-row] { flex-direction: column !important; align-items: stretch !important; }
+      [data-chips] { display: none !important; }
+      [data-form-row] { flex-direction: column !important; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</helmet>
+
+<div style="font-family: 'Archivo', sans-serif; background: #F3EDE2; color: #1B130C;">
+
+  <!-- ============ NAV ============ -->
+  <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 32px; background: rgba(18, 13, 9, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(243, 237, 226, 0.08);">
+    <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F3EDE2;">
+      <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#7B2D26"></circle>
+        <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(243,237,226,0.3)" stroke-width="1"></circle>
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="rgba(243,237,226,0.5)" stroke-width="1" stroke-dasharray="2 3"></circle>
+        <path d="M24 32 C18 27.8 14.5 24.6 14.5 20.8 C14.5 18.1 16.6 16 19.3 16 C21.2 16 22.9 17 24 18.7 C25.1 17 26.8 16 28.7 16 C31.4 16 33.5 18.1 33.5 20.8 C33.5 24.6 30 27.8 24 32 Z" fill="#F3EDE2"></path>
+      </svg>
+      <span style="font-family: 'Newsreader', serif; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;">Compounding Coffee</span>
+    </a>
+    <div data-nav-links="true" style="display: flex; align-items: center; gap: 28px;">
+      <a href="#coffee" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;" style-hover="color: #F3EDE2;">The Coffee</a>
+      <a href="#loop" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;" style-hover="color: #F3EDE2;">The Loop</a>
+      <a href="#causes" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;" style-hover="color: #F3EDE2;">Causes</a>
+      <a href="#proof" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;" style-hover="color: #F3EDE2;">Proof</a>
+      <a href="#faq" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;" style-hover="color: #F3EDE2;">FAQ</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: rgba(243,237,226,0.6); letter-spacing: 0.06em;">Cart ({{ cart }})</span>
+      <a href="#shop" style="display: inline-block; background: #F3EDE2; color: #1B130C; text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 999px; white-space: nowrap; transition: background 0.25s ease, transform 0.25s ease;" style-hover="background: #C68B4E; transform: translateY(-1px);">Shop the launch</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header id="top" data-hero="true" style="position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(1100px 700px at 78% 18%, rgba(123,45,38,0.28), transparent 62%), radial-gradient(900px 600px at 12% 88%, rgba(198,139,78,0.12), transparent 60%), linear-gradient(180deg, #16100B 0%, #120D09 55%, #17110B 100%); color: #F3EDE2;">
+    <canvas data-hero-canvas="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+    <div style="position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 110%, rgba(18,13,9,0.55), transparent 60%); pointer-events: none;"></div>
+    <div data-hero-tooltip="true" style="position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; background: #FBF7EF; color: #1B130C; border-radius: 10px; padding: 14px 18px; box-shadow: 0 22px 48px -20px rgba(0,0,0,0.65); width: max-content; max-width: 280px; transform: translate(-50%, -118%);">
+      <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #7B2D26;">IMPACT LOCATION — ILLUSTRATIVE GOAL</p>
+      <p data-tooltip-title="true" style="margin: 0 0 4px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 19px; letter-spacing: -0.01em;">—</p>
+      <p data-tooltip-sub="true" style="margin: 0; font-size: 13px; line-height: 1.5; color: #5C4F41;">—</p>
+    </div>
+
+    <div data-section="true" style="position: relative; z-index: 2; padding: 170px 7vw 64px; max-width: 1480px; width: 100%; margin: 0 auto;">
+      <div data-hero-fade="true" style="display: flex; align-items: center; gap: 14px; margin-bottom: 34px;">
+        <span style="display: inline-block; width: 36px; height: 1px; background: #C68B4E;"></span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #C68B4E;">SPECIALTY COFFEE · PROFITS REINVESTED AT ORIGIN</span>
+      </div>
+
+      <h1 style="margin: 0 0 36px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(54px, 8.6vw, 142px); line-height: 0.98; letter-spacing: -0.025em;">
+        <span style="display: block; overflow: hidden; padding-bottom: 0.08em;"><span data-hero-line="true" style="display: block;">Grown with love.</span></span>
+        <span style="display: block; overflow: hidden; padding-bottom: 0.12em;"><span data-hero-line="true" style="display: block; font-style: italic; color: #E3B97F;">Returned with interest.</span></span>
+      </h1>
+
+      <div data-split="true" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: end;">
+        <p data-hero-fade="true" style="margin: 0; max-width: 580px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.65; color: rgba(243,237,226,0.78); text-wrap: pretty;">
+          We source extraordinary small-lot coffee — then send the profits home, to schools, trade programs, women's shelters, and farms in the regions that grew it. Every dollar verified in the open.
+        </p>
+        <div data-hero-fade="true" data-cta-row="true" style="display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap;">
+          <a href="#shop" style="display: inline-flex; align-items: center; gap: 10px; background: #F3EDE2; color: #1B130C; text-decoration: none; font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 999px; transition: background 0.25s ease, transform 0.25s ease;" style-hover="background: #C68B4E; transform: translateY(-2px);">Shop the launch drop <span aria-hidden="true">→</span></a>
+          <a href="#loop" style="display: inline-flex; align-items: center; gap: 10px; background: transparent; color: #F3EDE2; text-decoration: none; font-size: 15px; font-weight: 500; padding: 16px 28px; border-radius: 999px; border: 1px solid rgba(243,237,226,0.3); transition: border-color 0.25s ease, background 0.25s ease;" style-hover="border-color: #F3EDE2; background: rgba(243,237,226,0.06);">How the loop works</a>
+        </div>
+      </div>
+
+      <div data-hero-fade="true" data-chips="true" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 56px; align-items: center;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; color: rgba(243,237,226,0.66); border: 1px solid rgba(243,237,226,0.18); padding: 8px 16px; border-radius: 999px;">100% OF PROFITS REINVESTED</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; color: rgba(243,237,226,0.66); border: 1px solid rgba(243,237,226,0.18); padding: 8px 16px; border-radius: 999px;">VERIFIED ON COMPOUNDING LOVE</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; color: rgba(243,237,226,0.66); border: 1px solid rgba(243,237,226,0.18); padding: 8px 16px; border-radius: 999px;">SMALL LOTS, ROASTED TO ORDER</span>
+        <span aria-hidden="true" style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: rgba(243,237,226,0.5); animation: cc-bob 2.4s ease-in-out infinite;">↓ SCROLL</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MARQUEE ============ -->
+  <div style="background: #1A1310; border-top: 1px solid rgba(243,237,226,0.07); border-bottom: 1px solid rgba(243,237,226,0.07); overflow: hidden; padding: 16px 0;">
+    <div style="display: flex; width: max-content; animation: cc-marquee 36s linear infinite;">
+      <div style="display: flex; align-items: center; gap: 40px; padding-right: 40px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: #C68B4E; white-space: nowrap;">EVERY BAG COMPOUNDS</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: rgba(243,237,226,0.55); white-space: nowrap;">100% OF PROFITS REINVESTED AT ORIGIN</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: #C68B4E; white-space: nowrap;">VERIFIED IN THE OPEN</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: rgba(243,237,226,0.55); white-space: nowrap;">SMALL LOTS, ROASTED TO ORDER</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: #C68B4E; white-space: nowrap;">PROOF, NOT PROMISES</span><span style="color: #7B2D26;">✦</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 40px; padding-right: 40px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: #C68B4E; white-space: nowrap;">EVERY BAG COMPOUNDS</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: rgba(243,237,226,0.55); white-space: nowrap;">100% OF PROFITS REINVESTED AT ORIGIN</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: #C68B4E; white-space: nowrap;">VERIFIED IN THE OPEN</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: rgba(243,237,226,0.55); white-space: nowrap;">SMALL LOTS, ROASTED TO ORDER</span><span style="color: #7B2D26;">✦</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.18em; color: #C68B4E; white-space: nowrap;">PROOF, NOT PROMISES</span><span style="color: #7B2D26;">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 THE COFFEE ============ -->
+  <section id="coffee" data-section="true" style="background: #F3EDE2; padding: 130px 7vw 110px; scroll-margin-top: 70px;">
+    <div style="max-width: 1480px; margin: 0 auto;">
+      <div data-split="true" data-reveal="true" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: end; margin-bottom: 64px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #7B2D26;">Nº 01 — THE COFFEE</span>
+          </div>
+          <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.0; letter-spacing: -0.02em; text-wrap: balance;">First, the coffee has to be <em style="font-style: italic;">extraordinary.</em></h2>
+        </div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #5C4F41; max-width: 440px; text-wrap: pretty;">A cause can't carry a mediocre cup. We buy small lots at quality-first prices, roast to order, and publish the details that matter — origin, altitude, process, harvest.</p>
+      </div>
+
+      <div data-reveal="true" style="margin-bottom: 18px;">
+        <div style="width: 100%; height: clamp(320px, 52vw, 620px);">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="coffee-landscape" placeholder="Full-bleed photography — coffee farm at first light, drop region" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,520px"></x-import>
+        </div>
+        <p style="margin: 14px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #8A7B6B;">FIG. 01 — ONE REGION PER DROP. THE LOT, THE PEOPLE, THE PLACE.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; margin-top: 56px;">
+        <article data-reveal="true" style="background: #FBF7EF; border: 1px solid rgba(27,19,12,0.08); border-radius: 8px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 24px 48px -24px rgba(27,19,12,0.25);">
+          <div style="width: 100%; height: 210px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="card-lot" placeholder="photo — hands sorting ripe cherries" shape="rect" style="width: 100%; height: 100%; display: block;" hint-size="100%,210px"></x-import>
+          </div>
+          <div style="padding: 26px 26px 30px;">
+            <p style="margin: 0 0 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">THE LOT</p>
+            <h3 style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 27px; letter-spacing: -0.01em;">Bought right, at the source</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5C4F41;">Small lots from one region per drop, priced for quality — never squeezed to fund the giveback.</p>
+          </div>
+        </article>
+        <article data-reveal="true" style="background: #FBF7EF; border: 1px solid rgba(27,19,12,0.08); border-radius: 8px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 24px 48px -24px rgba(27,19,12,0.25);">
+          <div style="width: 100%; height: 210px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="card-roast" placeholder="photo — roaster drum, fresh batch" shape="rect" style="width: 100%; height: 100%; display: block;" hint-size="100%,210px"></x-import>
+          </div>
+          <div style="padding: 26px 26px 30px;">
+            <p style="margin: 0 0 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">THE ROAST</p>
+            <h3 style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 27px; letter-spacing: -0.01em;">Roasted to order, weekly</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5C4F41;">Every bag carries its batch ID, roast date, and brew guidance. Freshness is part of the promise.</p>
+          </div>
+        </article>
+        <article data-reveal="true" style="background: #FBF7EF; border: 1px solid rgba(27,19,12,0.08); border-radius: 8px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 24px 48px -24px rgba(27,19,12,0.25);">
+          <div style="width: 100%; height: 210px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="card-cup" placeholder="photo — pour over, tasting table" shape="rect" style="width: 100%; height: 100%; display: block;" hint-size="100%,210px"></x-import>
+          </div>
+          <div style="padding: 26px 26px 30px;">
+            <p style="margin: 0 0 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">THE CUP</p>
+            <h3 style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 27px; letter-spacing: -0.01em;">Notes you can trust</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5C4F41;">Tasting notes published per lot, cupped honestly. If a drop doesn't clear our bar, it doesn't ship.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 THE LOOP ============ -->
+  <section id="loop" data-section="true" style="background: #120D09; color: #F3EDE2; padding: 130px 7vw 120px; scroll-margin-top: 70px;">
+    <div style="max-width: 1480px; margin: 0 auto;">
+      <div data-reveal="true" style="margin-bottom: 70px; max-width: 820px;">
+        <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #C68B4E;">Nº 02 — THE LOOP</p>
+        <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.0; letter-spacing: -0.02em;">Then the money <em style="font-style: italic; color: #E3B97F;">goes home.</em></h2>
+      </div>
+
+      <div data-loop-grid="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: start;">
+        <div data-loop-sticky="true" style="position: sticky; top: 110px;">
+          <svg viewBox="0 0 400 400" style="width: 100%; max-width: 470px; display: block; margin: 0 auto;" aria-label="The compounding loop: buy, roast, reinvest, verify">
+            <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(243,237,226,0.16)" stroke-width="1.5" stroke-dasharray="3 7"></circle>
+            <circle data-loop-arc="true" cx="200" cy="200" r="150" fill="none" stroke="#C68B4E" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="942.48" stroke-dashoffset="942.48" transform="rotate(-90 200 200)"></circle>
+            <circle data-loop-node="0" cx="200" cy="50" r="7" fill="#2A201A" stroke="rgba(243,237,226,0.5)" stroke-width="1.5"></circle>
+            <circle data-loop-node="1" cx="350" cy="200" r="7" fill="#2A201A" stroke="rgba(243,237,226,0.5)" stroke-width="1.5"></circle>
+            <circle data-loop-node="2" cx="200" cy="350" r="7" fill="#2A201A" stroke="rgba(243,237,226,0.5)" stroke-width="1.5"></circle>
+            <circle data-loop-node="3" cx="50" cy="200" r="7" fill="#2A201A" stroke="rgba(243,237,226,0.5)" stroke-width="1.5"></circle>
+            <text x="200" y="82" text-anchor="middle" fill="rgba(243,237,226,0.6)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">01 · BUY</text>
+            <text x="322" y="205" text-anchor="end" fill="rgba(243,237,226,0.6)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">02 · ROAST</text>
+            <text x="200" y="330" text-anchor="middle" fill="rgba(243,237,226,0.6)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">03 · REINVEST</text>
+            <text x="78" y="205" text-anchor="start" fill="rgba(243,237,226,0.6)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">04 · VERIFY</text>
+            <path d="M24 32 C18 27.8 14.5 24.6 14.5 20.8 C14.5 18.1 16.6 16 19.3 16 C21.2 16 22.9 17 24 18.7 C25.1 17 26.8 16 28.7 16 C31.4 16 33.5 18.1 33.5 20.8 C33.5 24.6 30 27.8 24 32 Z" fill="#A4453A" transform="translate(152 134) scale(2)"></path>
+            <text x="200" y="252" text-anchor="middle" fill="rgba(243,237,226,0.75)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="3">THE LOOP COMPOUNDS</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 40px;">
+          <div data-loop-step="true" style="padding: 30px 0; border-top: 1px solid rgba(243,237,226,0.12);">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #C68B4E;">STEP 01</p>
+            <h3 style="margin: 0 0 12px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.015em;">You buy a bag.</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(243,237,226,0.62); max-width: 460px;">Specialty coffee at an honest price. No donation guilt-tax — the cup earns its place first.</p>
+          </div>
+          <div data-loop-step="true" style="padding: 30px 0; border-top: 1px solid rgba(243,237,226,0.12);">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #C68B4E;">STEP 02</p>
+            <h3 style="margin: 0 0 12px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.015em;">We roast, ship, and run lean.</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(243,237,226,0.62); max-width: 460px;">Small team, small batches, no excess. What remains after true costs is profit — and profit has a destination.</p>
+          </div>
+          <div data-loop-step="true" style="padding: 30px 0; border-top: 1px solid rgba(243,237,226,0.12);">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #C68B4E;">STEP 03</p>
+            <h3 style="margin: 0 0 12px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.015em;">The profits go home.</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(243,237,226,0.62); max-width: 460px;">Reinvested in the region that grew the lot — schools, homework programs, trade schools, women's shelters, sustainable agriculture.</p>
+          </div>
+          <div data-loop-step="true" style="padding: 30px 0; border-top: 1px solid rgba(243,237,226,0.12);">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #C68B4E;">STEP 04</p>
+            <h3 style="margin: 0 0 12px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.015em;">You watch it happen.</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: rgba(243,237,226,0.62); max-width: 460px;">Every giveback is verified on Compounding Love — livestreamed activity on the ground and an audit trail you can follow from checkout to classroom.</p>
+          </div>
+          <p data-reveal="true" style="margin: 44px 0 0; font-family: 'Newsreader', serif; font-style: italic; font-weight: 400; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.25; letter-spacing: -0.01em; color: #E3B97F; max-width: 520px; text-wrap: balance;">Stronger communities grow better coffee. That's the compounding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 THE CAUSES ============ -->
+  <section id="causes" data-section="true" style="background: #F3EDE2; padding: 130px 7vw 110px; scroll-margin-top: 70px;">
+    <div style="max-width: 1480px; margin: 0 auto;">
+      <div data-split="true" data-reveal="true" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: end; margin-bottom: 64px;">
+        <div>
+          <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #7B2D26;">Nº 03 — WHERE IT LANDS</p>
+          <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.0; letter-spacing: -0.02em; text-wrap: balance;">Reinvested where the coffee was grown.</h2>
+        </div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #5C4F41; max-width: 440px; text-wrap: pretty;">Partners are selected per origin region, led locally, and held to verifiable activity. Six categories, one rule: the money stays where the coffee came from.</p>
+      </div>
+
+      <div data-causes-grid="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;">
+        <article data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <div style="width: 100%; height: 200px; margin-bottom: 18px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cause-schools" src="uploads/pasted-1781121735227-0.png" placeholder="photo — classroom, drop region" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,200px"></x-import>
+          </div>
+          <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A7B6B;">C·01</p>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em;">Schools &amp; classrooms</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5C4F41;">Tuition support, supplies, and teacher stipends in growing communities.</p>
+        </article>
+        <article data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <div style="width: 100%; height: 200px; margin-bottom: 18px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cause-homework" placeholder="photo — after-school homework program" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,200px"></x-import>
+          </div>
+          <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A7B6B;">C·02</p>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em;">Homework programs</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5C4F41;">After-school spaces with mentors, meals, and a quiet desk to work at.</p>
+        </article>
+        <article data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <div style="width: 100%; height: 200px; margin-bottom: 18px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cause-trade" src="uploads/pasted-1781121880283-1.png" placeholder="photo — trade school workshop" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,200px"></x-import>
+          </div>
+          <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A7B6B;">C·03</p>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em;">Trade schools</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5C4F41;">Skills that outlast a harvest — carpentry, mechanics, hospitality.</p>
+        </article>
+        <article data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <div style="width: 100%; height: 200px; margin-bottom: 18px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cause-agri" src="uploads/pasted-1781121782102-0.png" placeholder="photo — shade trees, seedling nursery" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,200px"></x-import>
+          </div>
+          <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A7B6B;">C·04</p>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em;">Sustainable agriculture</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5C4F41;">Agronomy training, shade trees, and soil that improves every season.</p>
+        </article>
+        <article data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <div style="width: 100%; height: 200px; margin-bottom: 18px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cause-women" src="uploads/pasted-1781121930003-1.png" placeholder="photo — women's shelter, vocational space" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,200px"></x-import>
+          </div>
+          <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A7B6B;">C·05</p>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em;">Women's shelters</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5C4F41;">Safe housing, and pathways back to work and ownership.</p>
+        </article>
+        <article data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <div style="width: 100%; height: 200px; margin-bottom: 18px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cause-children" placeholder="photo — children's home partner" shape="rounded" radius="6" style="width: 100%; height: 100%; display: block;" hint-size="100%,200px"></x-import>
+          </div>
+          <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A7B6B;">C·06</p>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em;">Children's homes</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5C4F41;">Long-term care partners for orphaned and at-risk children.</p>
+        </article>
+      </div>
+
+      <p data-reveal="true" style="margin: 48px 0 0; display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #7B2D26; border: 1px solid rgba(123,45,38,0.35); border-radius: 999px; padding: 10px 18px;">LAUNCH PARTNERS ANNOUNCED PER DROP — CATEGORIES SHOWN ARE REPRESENTATIVE</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 PROOF ============ -->
+  <section id="proof" data-section="true" style="background: linear-gradient(160deg, #5E211B 0%, #7B2D26 60%, #6A2620 100%); color: #F3EDE2; padding: 120px 7vw; scroll-margin-top: 70px;">
+    <div data-proof-grid="true" style="max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(40px, 6vw, 100px); align-items: center;">
+      <div data-reveal="true">
+        <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #E3B97F;">Nº 04 — THE PROOF</p>
+        <h2 style="margin: 0 0 26px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.0; letter-spacing: -0.02em;">Proof, <em style="font-style: italic;">not promises.</em></h2>
+        <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: rgba(243,237,226,0.85); max-width: 520px; text-wrap: pretty;">Every giveback is published on <strong style="font-weight: 600;">Compounding Love</strong>, our verification platform: livestreamed activity on the ground, transparent audit trails from purchase to program, and a receipt for every order.</p>
+        <p style="margin: 0 0 36px; font-size: 17px; line-height: 1.7; color: rgba(243,237,226,0.85); max-width: 520px; text-wrap: pretty;">People and private details stay protected. The money never hides.</p>
+        <a href="https://compoundinglove.com" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; gap: 10px; background: #F3EDE2; color: #5E211B; text-decoration: none; font-size: 15px; font-weight: 600; padding: 16px 28px; border-radius: 999px; transition: transform 0.25s ease, background 0.25s ease;" style-hover="transform: translateY(-2px); background: #E3B97F;">See verification on compoundinglove.com <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div data-reveal="true" style="background: #FBF7EF; color: #1B130C; border-radius: 10px; padding: 34px 34px 28px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.5); max-width: 460px; justify-self: center; width: 100%; transform: rotate(0.6deg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">SAMPLE RECEIPT</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500; letter-spacing: 0.06em;">CC-000184</span>
+        </div>
+        <div style="border-top: 1px dashed rgba(27,19,12,0.3); padding: 16px 0; display: flex; justify-content: space-between; gap: 12px;">
+          <span style="font-size: 14px; color: #5C4F41;">Projected at checkout</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1B130C;">✓</span>
+        </div>
+        <div style="border-top: 1px dashed rgba(27,19,12,0.3); padding: 16px 0; display: flex; justify-content: space-between; gap: 12px;">
+          <span style="font-size: 14px; color: #5C4F41;">Allocated to region pool</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1B130C;">✓</span>
+        </div>
+        <div style="border-top: 1px dashed rgba(27,19,12,0.3); padding: 16px 0; display: flex; justify-content: space-between; gap: 12px;">
+          <span style="font-size: 14px; color: #5C4F41;">Sent to field partner</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1B130C;">✓</span>
+        </div>
+        <div style="border-top: 1px dashed rgba(27,19,12,0.3); padding: 16px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center;">
+          <span style="font-size: 14px; font-weight: 600;">Verified — livestream &amp; audit trail</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #FBF7EF; background: #7B2D26; padding: 5px 10px; border-radius: 999px;">LIVE</span>
+        </div>
+        <p style="margin: 18px 0 0; border-top: 1px dashed rgba(27,19,12,0.3); padding-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #8A7B6B; line-height: 1.6;">FOLLOW ANY ORDER FROM CHECKOUT TO VERIFIED FIELD ACTIVITY. ILLUSTRATIVE EXAMPLE.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 THE NUMBERS ============ -->
+  <section id="numbers" data-section="true" style="background: #FBF7EF; padding: 130px 7vw 110px; scroll-margin-top: 70px;">
+    <div style="max-width: 1480px; margin: 0 auto;">
+      <div data-reveal="true" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 26px;">
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #7B2D26;">Nº 05 — IMPACT, COMPOUNDING</p>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A7B6B; border: 1px solid rgba(27,19,12,0.2); border-radius: 999px; padding: 6px 14px;">SAMPLE DATA — ILLUSTRATIVE LAUNCH GOALS, NOT RESULTS</span>
+      </div>
+      <h2 data-reveal="true" style="margin: 0 0 70px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.0; letter-spacing: -0.02em; max-width: 900px; text-wrap: balance;">Small, regular, <em style="font-style: italic;">relentless.</em></h2>
+
+      <div data-counters="true" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-bottom: 70px;">
+        <div data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <p style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 3.9vw, 60px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums;">{{ statMoney }}</p>
+          <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8A7B6B;">PROFITS REINVESTED TO DATE</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #7B2D26;">≈ 2× EVERY 12 MONTHS</p>
+        </div>
+        <div data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <p style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 3.9vw, 60px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums;">{{ statBags }}</p>
+          <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8A7B6B;">BAGS ROASTED PER MONTH</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #7B2D26;">100% OF PROFITS, EVERY ORDER</p>
+        </div>
+        <div data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <p style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 3.9vw, 60px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums;">{{ statProjects }}</p>
+          <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8A7B6B;">PROJECTS FULLY FUNDED</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #7B2D26;">≈ $3,600 PER PROJECT</p>
+        </div>
+        <div data-reveal="true" style="border-top: 2px solid #1B130C; padding-top: 22px;">
+          <p style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 3.9vw, 60px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums;">{{ statUpdates }}</p>
+          <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8A7B6B;">VERIFIED UPDATES PUBLISHED</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #7B2D26;">ONE EVERY WEEK, ON RECORD</p>
+        </div>
+      </div>
+
+      <div data-reveal="true" style="display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 4px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">INTERACTIVE — THE THREE-YEAR MODEL</span>
+        <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 19px; color: #5C4F41;">Drag the dot. Watch every number above compound.</span>
+      </div>
+
+      <div data-reveal="true" style="position: relative;">
+        <div data-impact-chart="true" style="position: relative;">
+          <svg viewBox="0 0 1000 400" style="width: 100%; display: block; overflow: visible;" aria-hidden="true">
+            <line x1="340" y1="70" x2="340" y2="360" stroke="rgba(27,19,12,0.08)" stroke-width="1" stroke-dasharray="2 6"></line>
+            <line x1="660" y1="70" x2="660" y2="360" stroke="rgba(27,19,12,0.08)" stroke-width="1" stroke-dasharray="2 6"></line>
+            <line x1="980" y1="70" x2="980" y2="360" stroke="rgba(27,19,12,0.08)" stroke-width="1" stroke-dasharray="2 6"></line>
+            <line x1="20" y1="360" x2="980" y2="360" stroke="rgba(27,19,12,0.18)" stroke-width="1"></line>
+            <path d="{{ areaD }}" fill="rgba(123,45,38,0.06)" stroke="none"></path>
+            <path d="{{ curveFullD }}" fill="none" stroke="rgba(27,19,12,0.22)" stroke-width="1.5" stroke-dasharray="1.5 6" stroke-linecap="round"></path>
+            <path d="{{ curveProgD }}" fill="none" stroke="#7B2D26" stroke-width="2.5" stroke-linecap="round"></path>
+            <sc-for list="{{ chartMilestones }}" as="ms" hint-placeholder-count="0">
+              <circle cx="{{ ms.x }}" cy="{{ ms.y }}" r="{{ ms.r }}" fill="{{ ms.fill }}" stroke="#7B2D26" stroke-width="1.5" style="transition: fill 0.25s ease;"></circle>
+            </sc-for>
+            <line x1="{{ hx }}" y1="{{ hy }}" x2="{{ hx }}" y2="360" stroke="rgba(123,45,38,0.4)" stroke-width="1" stroke-dasharray="3 5"></line>
+            <circle cx="{{ hx }}" cy="{{ hy }}" r="13" fill="#FBF7EF" stroke="#7B2D26" stroke-width="2"></circle>
+            <circle cx="{{ hx }}" cy="{{ hy }}" r="4.5" fill="#7B2D26"></circle>
+            <sc-if value="{{ showHint }}" hint-placeholder-val="{{ false }}">
+              <text x="{{ hx }}" y="390" text-anchor="middle" fill="#7B2D26" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="3">◂ DRAG ▸</text>
+            </sc-if>
+          </svg>
+
+          <div style="position: absolute; left: 2%; top: 3%; pointer-events: none;">
+            <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #C68B4E;">TIMELINE</p>
+            <p style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 52px); letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums;">{{ readoutMonth }}</p>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; color: #8A7B6B;">{{ readoutSub }}</p>
+          </div>
+
+          <input type="range" min="0" max="36" step="0.05" value="{{ month }}" onChange="{{ onSlide }}" onPointerDown="{{ onGrab }}" onPointerUp="{{ onRelease }}" aria-label="Timeline — months since launch" style="position: absolute; left: 2%; width: 96%; top: 0; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;">
+
+          <div style="position: absolute; left: {{ tipLeft }}; top: {{ tipTop }}; transform: {{ tipTransform }}; opacity: {{ tipOpacity }}; pointer-events: none; z-index: 5; width: min(280px, 74vw); background: #120D09; color: #F3EDE2; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(18,13,9,0.55); transition: opacity 0.25s ease, left 0.2s ease, top 0.2s ease;">
+            <div role="img" aria-label="{{ tipTitle }}" style="width: 100%; height: 128px; background-image: {{ tipBg }}; background-size: cover; background-position: center; background-color: #2A201A;"></div>
+            <div style="padding: 16px 18px;">
+              <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #C68B4E;">{{ tipKicker }}</p>
+              <p style="margin: 0 0 6px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; letter-spacing: -0.01em; line-height: 1.15;">{{ tipTitle }}</p>
+              <p style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: rgba(243,237,226,0.66);">{{ tipSub }}</p>
+              <p style="margin: 0; border-top: 1px solid rgba(243,237,226,0.14); padding-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; color: #E3B97F;">{{ tipMoney }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="position: relative; height: 18px; margin-top: 26px;">
+          <span style="position: absolute; left: 18%; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8A7B6B; white-space: nowrap;">YEAR 1 — SEED</span>
+          <span style="position: absolute; left: 50%; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8A7B6B; white-space: nowrap;">YEAR 2 — GROW</span>
+          <span style="position: absolute; left: 82%; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8A7B6B; white-space: nowrap;">YEAR 3 — COMPOUND</span>
+        </div>
+
+        <p style="margin: 30px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #8A7B6B; line-height: 1.8;">MODEL — $6.50 AVG PROFIT PER BAG · 100% REINVESTED · VOLUME COMPOUNDS ≈6% / MO AS ORIGIN QUALITY RISES · ILLUSTRATIVE GOALS, NOT RESULTS</p>
+        <p style="margin: 22px 0 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(20px, 2vw, 26px); color: #5C4F41; max-width: 640px; line-height: 1.4;">Reinvestment compounds: stronger schools and farms grow better coffee — which funds stronger schools and farms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 SHOP ============ -->
+  <section id="shop" data-section="true" style="background: #F3EDE2; padding: 130px 7vw 110px; scroll-margin-top: 70px;">
+    <div style="max-width: 1480px; margin: 0 auto;">
+      <div data-split="true" data-reveal="true" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: end; margin-bottom: 64px;">
+        <div>
+          <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #7B2D26;">Nº 06 — START THE LOOP</p>
+          <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.0; letter-spacing: -0.02em;">Three ways in.</h2>
+        </div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #5C4F41; max-width: 440px; text-wrap: pretty;">Every option ships with its giveback receipt in the box, and a trail you can follow on Compounding Love.</p>
+      </div>
+
+      <div data-shop-grid="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch;">
+        <article data-reveal="true" style="display: flex; flex-direction: column; background: #FBF7EF; border: 1px solid rgba(27,19,12,0.08); border-radius: 10px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-6px); box-shadow: 0 28px 56px -28px rgba(27,19,12,0.3);">
+          <div style="width: 100%; height: 260px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shop-bag" placeholder="product shot — launch bag" shape="rect" style="width: 100%; height: 100%; display: block;" hint-size="100%,260px"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; flex: 1; padding: 28px;">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">FIRST DROP</p>
+            <h3 style="margin: 0 0 6px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 30px; letter-spacing: -0.01em;">The Launch Box</h3>
+            <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5C4F41;">$42 · once</p>
+            <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.65; color: #5C4F41; flex: 1;">One 12 oz bag from the first drop, whole bean or ground — with its giveback receipt in the box.</p>
+            <button onClick="{{ addToCart }}" style="width: 100%; background: #1B130C; color: #F3EDE2; border: none; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 24px; border-radius: 999px; transition: background 0.25s ease;" style-hover="background: #7B2D26;">Add to cart</button>
+          </div>
+        </article>
+
+        <article data-reveal="true" style="display: flex; flex-direction: column; background: #120D09; color: #F3EDE2; border-radius: 10px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-6px); box-shadow: 0 28px 56px -28px rgba(27,19,12,0.45);">
+          <div style="width: 100%; height: 260px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shop-ritual" placeholder="product shot — monthly subscription tin" shape="rect" style="width: 100%; height: 100%; display: block;" hint-size="100%,260px"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; flex: 1; padding: 28px;">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #E3B97F;">BEST VALUE</p>
+            <h3 style="margin: 0 0 6px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 30px; letter-spacing: -0.01em;">The Monthly Ritual</h3>
+            <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: rgba(243,237,226,0.65);">$36 / 4 weeks</p>
+            <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.65; color: rgba(243,237,226,0.7); flex: 1;">A recurring bag plus a monthly verified impact update from your drop's region. Pause anytime.</p>
+            <button onClick="{{ addToCart }}" style="width: 100%; background: #F3EDE2; color: #1B130C; border: none; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 24px; border-radius: 999px; transition: background 0.25s ease;" style-hover="background: #C68B4E;">Start the ritual</button>
+          </div>
+        </article>
+
+        <article data-reveal="true" style="display: flex; flex-direction: column; background: #FBF7EF; border: 1px solid rgba(27,19,12,0.08); border-radius: 10px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" style-hover="transform: translateY(-6px); box-shadow: 0 28px 56px -28px rgba(27,19,12,0.3);">
+          <div style="width: 100%; height: 260px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="shop-gift" placeholder="product shot — gift box with wax seal" shape="rect" style="width: 100%; height: 100%; display: block;" hint-size="100%,260px"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; flex: 1; padding: 28px;">
+            <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7B2D26;">GIFT</p>
+            <h3 style="margin: 0 0 6px; font-family: 'Newsreader', serif; font-weight: 500; font-size: 30px; letter-spacing: -0.01em;">The Gift Trail</h3>
+            <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5C4F41;">$88 · once</p>
+            <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.65; color: #5C4F41; flex: 1;">A bag, a tin, and a sample receipt card, sealed in wax — generosity, gift-wrapped.</p>
+            <button onClick="{{ addToCart }}" style="width: 100%; background: #1B130C; color: #F3EDE2; border: none; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 24px; border-radius: 999px; transition: background 0.25s ease;" style-hover="background: #7B2D26;">Gift the trail</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUNDER ============ -->
+  <section data-section="true" style="background: #120D09; color: #F3EDE2; padding: 140px 7vw; scroll-margin-top: 70px;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p data-reveal="true" style="margin: 0 0 30px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #C68B4E; text-align: center;">WHY WE EXIST</p>
+      <p data-reveal="true" style="margin: 0 0 34px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty;">We started with a question: what if a coffee company behaved like compound interest? Not a brand that donates when it's convenient — a loop that returns its profits, small and regular and relentless, to the places that grow the coffee in the first place.</p>
+      <p data-reveal="true" style="margin: 0 0 34px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty;">We fell in love with coffee the way most people do — one cup at a time. Then we met the people behind it, and the love got bigger than the cup.</p>
+      <p data-reveal="true" style="margin: 0 0 44px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty;">Compounding Coffee is the storefront. <em style="font-style: italic; color: #E3B97F;">Compounding Love is the proof.</em> Together, one promise: you'll never have to wonder where the money went.</p>
+      <div data-reveal="true" style="display: flex; align-items: center; gap: 16px; justify-content: center;">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#7B2D26"></circle>
+          <circle cx="24" cy="24" r="16.5" fill="none" stroke="rgba(243,237,226,0.5)" stroke-width="1" stroke-dasharray="2 3"></circle>
+          <path d="M24 32 C18 27.8 14.5 24.6 14.5 20.8 C14.5 18.1 16.6 16 19.3 16 C21.2 16 22.9 17 24 18.7 C25.1 17 26.8 16 28.7 16 C31.4 16 33.5 18.1 33.5 20.8 C33.5 24.6 30 27.8 24 32 Z" fill="#F3EDE2"></path>
+        </svg>
+        <div>
+          <p style="margin: 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 19px;">— The founding team</p>
+          <p style="margin: 2px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(243,237,226,0.5);">COMPOUNDING COFFEE × COMPOUNDING LOVE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" data-section="true" style="background: #F3EDE2; padding: 130px 7vw; scroll-margin-top: 70px;">
+    <div data-faq-grid="true" style="max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(40px, 6vw, 100px); align-items: start;">
+      <div data-reveal="true">
+        <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #7B2D26;">QUESTIONS</p>
+        <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.0; letter-spacing: -0.02em;">Asked, <em style="font-style: italic;">answered.</em></h2>
+      </div>
+
+      <div data-reveal="true">
+        <div onClick="{{ faqToggle0 }}" style="border-top: 1px solid rgba(27,19,12,0.2); padding: 26px 0; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+            <h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em;">How much actually goes back?</h3>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #7B2D26;">{{ faqSym0 }}</span>
+          </div>
+          <sc-if value="{{ faqOpen0 }}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #5C4F41; max-width: 640px;">100% of profits. After the true cost of green coffee, roasting, packaging, shipping, and a small team, everything left is reinvested at origin. The math is published with every drop.</p>
+          </sc-if>
+        </div>
+        <div onClick="{{ faqToggle1 }}" style="border-top: 1px solid rgba(27,19,12,0.2); padding: 26px 0; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+            <h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em;">How do I know it's real?</h3>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #7B2D26;">{{ faqSym1 }}</span>
+          </div>
+          <sc-if value="{{ faqOpen1 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #5C4F41; max-width: 640px;">Every giveback is verified on Compounding Love — livestreamed field activity, transparent audit trails, and a receipt for each order that moves from projected to verified. You can follow your own order's trail.</p>
+          </sc-if>
+        </div>
+        <div onClick="{{ faqToggle2 }}" style="border-top: 1px solid rgba(27,19,12,0.2); padding: 26px 0; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+            <h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em;">Where does the coffee come from?</h3>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #7B2D26;">{{ faqSym2 }}</span>
+          </div>
+          <sc-if value="{{ faqOpen2 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #5C4F41; max-width: 640px;">One region per drop. We buy small lots at quality-first prices, and the profits from each drop are reinvested in the same region the lot was grown.</p>
+          </sc-if>
+        </div>
+        <div onClick="{{ faqToggle3 }}" style="border-top: 1px solid rgba(27,19,12,0.2); padding: 26px 0; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+            <h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em;">Can I choose the cause?</h3>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #7B2D26;">{{ faqSym3 }}</span>
+          </div>
+          <sc-if value="{{ faqOpen3 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #5C4F41; max-width: 640px;">Partners are selected per region across six categories — schools, homework programs, trade schools, sustainable agriculture, women's shelters, and children's homes. Where a drop has multiple partners, you can direct your giveback at checkout.</p>
+          </sc-if>
+        </div>
+        <div onClick="{{ faqToggle4 }}" style="border-top: 1px solid rgba(27,19,12,0.2); border-bottom: 1px solid rgba(27,19,12,0.2); padding: 26px 0; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+            <h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em;">What's the relationship to Compounding Love?</h3>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #7B2D26;">{{ faqSym4 }}</span>
+          </div>
+          <sc-if value="{{ faqOpen4 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #5C4F41; max-width: 640px;">Compounding Coffee is the storefront; Compounding Love is the verification platform. The coffee starts the loop — the platform proves it closed.</p>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER + FOOTER ============ -->
+  <footer style="background: #120D09; color: #F3EDE2; padding: 130px 7vw 50px;" data-section="true">
+    <div style="max-width: 1480px; margin: 0 auto;">
+      <div data-reveal="true" style="max-width: 760px; margin-bottom: 110px;">
+        <h2 style="margin: 0 0 18px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -0.025em;">Join the <em style="font-style: italic; color: #E3B97F;">first harvest.</em></h2>
+        <p style="margin: 0 0 34px; font-size: 17px; line-height: 1.7; color: rgba(243,237,226,0.65); max-width: 480px;">Drop announcements and verified impact updates, occasionally. No noise.</p>
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <div data-form-row="true" style="display: flex; gap: 12px; max-width: 520px;">
+            <input type="email" placeholder="you@example.com" aria-label="Email address" style="flex: 1; min-width: 0; background: rgba(243,237,226,0.06); border: 1px solid rgba(243,237,226,0.22); border-radius: 999px; padding: 16px 24px; font-family: 'Archivo', sans-serif; font-size: 15px; color: #F3EDE2; outline: none;" style-focus="border-color: #C68B4E;">
+            <button onClick="{{ subscribe }}" style="background: #F3EDE2; color: #1B130C; border: none; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 30px; border-radius: 999px; transition: background 0.25s ease;" style-hover="background: #C68B4E;">Subscribe</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.06em; color: #C68B4E;">You're in. First-drop news soon — grown with love, returned with interest.</p>
+        </sc-if>
+      </div>
+
+      <div data-footer-grid="true" style="display: flex; justify-content: space-between; gap: 60px; flex-wrap: wrap; border-top: 1px solid rgba(243,237,226,0.12); padding-top: 56px; margin-bottom: 70px;">
+        <div style="max-width: 320px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="#7B2D26"></circle>
+              <circle cx="24" cy="24" r="16.5" fill="none" stroke="rgba(243,237,226,0.5)" stroke-width="1" stroke-dasharray="2 3"></circle>
+              <path d="M24 32 C18 27.8 14.5 24.6 14.5 20.8 C14.5 18.1 16.6 16 19.3 16 C21.2 16 22.9 17 24 18.7 C25.1 17 26.8 16 28.7 16 C31.4 16 33.5 18.1 33.5 20.8 C33.5 24.6 30 27.8 24 32 Z" fill="#F3EDE2"></path>
+            </svg>
+            <span style="font-family: 'Newsreader', serif; font-size: 20px; font-weight: 500;">Compounding Coffee</span>
+          </div>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; color: rgba(243,237,226,0.45); line-height: 1.8;">GROWN WITH LOVE.<br>RETURNED WITH INTEREST.</p>
+        </div>
+        <div style="display: flex; gap: clamp(40px, 6vw, 100px); flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(243,237,226,0.4);">EXPLORE</p>
+            <a href="#coffee" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">The Coffee</a>
+            <a href="#loop" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">The Loop</a>
+            <a href="#causes" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">The Causes</a>
+            <a href="#proof" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">The Proof</a>
+            <a href="#shop" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">Shop</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(243,237,226,0.4);">PLATFORM</p>
+            <a href="https://compoundinglove.com" target="_blank" rel="noreferrer" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">Compounding Love ↗</a>
+            <a href="https://compoundinglove.com" target="_blank" rel="noreferrer" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">Verification standards ↗</a>
+            <a href="https://compoundinglove.com" target="_blank" rel="noreferrer" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">Audit trails ↗</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(243,237,226,0.4);">SAY HELLO</p>
+            <a href="mailto:hello@compoundingcoffee.com" style="color: rgba(243,237,226,0.75); text-decoration: none; font-size: 14.5px;" style-hover="color: #F3EDE2;">hello@compoundingcoffee.com</a>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: rgba(243,237,226,0.35); line-height: 1.8;">© 2026 COMPOUNDING COFFEE · CONCEPT REDESIGN — IMPACT FIGURES SHOWN ARE ILLUSTRATIVE LAUNCH GOALS, NOT AUDITED RESULTS.</p>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { faqOpen: 0, subscribed: false, cart: 0, month: 12, tipOn: true, tipIdx: 3, touched: false };
+
+  // ---- Compounding model ----
+  // R(m): cumulative profits reinvested by month m.
+  // Calibrated so R(12) = $25,000 (year-one goal) and growth ≈6.1%/mo => ~2x every 12 months.
+  _R(m) { return 24038 * (Math.exp(0.0593 * m) - 1); }
+  _Rp(m) { return 24038 * 0.0593 * Math.exp(0.0593 * m); } // monthly run-rate, $/mo
+  _cx(m) { return 20 + (m / 36) * 960; }
+  _cy(m) { return 360 - (this._R(m) / this._R(36)) * 300; }
+  _fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  _milestones() {
+    if (!this._msCache) {
+      this._msCache = [
+        { m: 1, tag: 'FIRST DROP', title: 'Lot 001 ships', sub: 'Yirgacheffe, Ethiopia. Roasted to order — 100% of profits already earmarked for the region.', img: 'uploads/pasted-1781123680940-0.png' },
+        { m: 4, tag: 'FIRST GIVEBACK', title: 'Homework program opens', sub: 'Desks, meals and mentors after school — funded by the first quarter of orders.', img: 'uploads/pasted-1781121735227-0.png' },
+        { m: 9, tag: 'VERIFIED GIVEBACK', title: 'Trade school tools land', sub: 'Carpentry and mechanics workshops equipped in the Blue Mountains.', img: 'uploads/pasted-1781121880283-1.png' },
+        { m: 12, tag: 'YEAR-ONE GOAL', title: '$25,000 reinvested', sub: 'Six projects funded, 52 verified updates on record. The flywheel is turning.', img: 'uploads/Screenshot from 2026-06-10 22-42-24.png' },
+        { m: 18, tag: 'VERIFIED GIVEBACK', title: 'Shade-tree nursery planted', sub: '12,000 seedlings and agronomy training in Antigua — better soil, better cherries.', img: 'uploads/pasted-1781121782102-0.png' },
+        { m: 26, tag: 'VERIFIED GIVEBACK', title: 'Women\u2019s shelter reopens', sub: 'Renovation complete in Huila; the vocational program takes its first cohort.', img: 'uploads/pasted-1781121930003-1.png' },
+        { m: 33, tag: 'THE LOOP CLOSES', title: 'Better coffee comes back', sub: 'A partner farm\u2019s lot cups higher than ever. We buy it at a premium — and the loop compounds.', img: 'uploads/pasted-1781123751632-0.png' }
+      ];
+    }
+    return this._msCache;
+  }
+
+  setMonth(m) {
+    m = Math.max(0, Math.min(36, m));
+    const MS = this._milestones();
+    let near = -1, best = 1.05;
+    MS.forEach((ms, i) => { const d = Math.abs(ms.m - m); if (d < best) { best = d; near = i; } });
+    this.setState((s) => ({ month: m, tipOn: near >= 0, tipIdx: near >= 0 ? near : s.tipIdx }));
+  }
+
+  _touch() {
+    this._touched = true;
+    if (this._introTw) { this._introTw.kill(); this._introTw = null; }
+    if (this._snapRaf) { cancelAnimationFrame(this._snapRaf); this._snapRaf = null; }
+    if (!this.state.touched) this.setState({ touched: true });
+  }
+
+  _snapTo(target) {
+    if (this._snapRaf) cancelAnimationFrame(this._snapRaf);
+    const from = this.state.month, t0 = performance.now(), dur = 240;
+    const step = (now) => {
+      if (this._dead) return;
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      this.setMonth(from + (target - from) * e);
+      if (p < 1) this._snapRaf = requestAnimationFrame(step); else this._snapRaf = null;
+    };
+    this._snapRaf = requestAnimationFrame(step);
+  }
+
+  componentDidMount() {
+    this._dead = false;
+    this._reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._pollG = setInterval(() => {
+      if (window.gsap && window.ScrollTrigger) {
+        clearInterval(this._pollG); this._pollG = null;
+        if (!this._dead) this.initMotion();
+      }
+    }, 120);
+    this._pollT = setInterval(() => {
+      if (window.THREE) {
+        clearInterval(this._pollT); this._pollT = null;
+        if (!this._dead && !this._reduced) this.initThree();
+      }
+    }, 120);
+    // image-slot doesn't receive `src` via x-import props — set it imperatively once the elements exist
+    const slotSrcs = [
+      ['coffee-landscape', 'uploads/Screenshot from 2026-06-10 22-42-24.png'],
+      ['card-lot', 'uploads/pasted-1781123751632-0.png'],
+      ['card-roast', 'uploads/pasted-1781123680940-0.png'],
+      ['card-cup', 'uploads/pasted-1781123604615-0.png'],
+      ['cause-schools', 'uploads/pasted-1781121735227-0.png'],
+      ['cause-trade', 'uploads/pasted-1781121880283-1.png'],
+      ['cause-agri', 'uploads/pasted-1781121782102-0.png'],
+      ['cause-women', 'uploads/pasted-1781121930003-1.png']
+    ];
+    this._pollS = setInterval(() => {
+      let allDone = true;
+      slotSrcs.forEach(([id, src]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (el.getAttribute('src') !== src) el.setAttribute('src', src);
+        } else {
+          allDone = false;
+        }
+      });
+      if (allDone) { clearInterval(this._pollS); this._pollS = null; }
+    }, 250);
+    setTimeout(() => {
+      if (this._pollG) { clearInterval(this._pollG); this._pollG = null; }
+      if (this._pollT) { clearInterval(this._pollT); this._pollT = null; }
+      if (this._pollS) { clearInterval(this._pollS); this._pollS = null; }
+    }, 12000);
+  }
+
+  componentWillUnmount() {
+    this._dead = true;
+    if (this._pollG) clearInterval(this._pollG);
+    if (this._pollT) clearInterval(this._pollT);
+    if (this._pollS) clearInterval(this._pollS);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._snapRaf) cancelAnimationFrame(this._snapRaf);
+    if (this._introTw) this._introTw.kill();
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._onMove && this._hero) this._hero.removeEventListener('pointermove', this._onMove);
+    if (this._onClick && this._hero) this._hero.removeEventListener('click', this._onClick);
+    if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach((t) => t.kill());
+    if (this._renderer) this._renderer.dispose();
+  }
+
+  initMotion() {
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+
+    if (!this._reduced) {
+      const lines = document.querySelectorAll('[data-hero-line]');
+      if (lines.length) {
+        gsap.fromTo(lines, { yPercent: 112 }, { yPercent: 0, duration: 1.2, ease: 'power4.out', stagger: 0.14, delay: 0.1 });
+      }
+      const fades = document.querySelectorAll('[data-hero-fade]');
+      if (fades.length) {
+        gsap.fromTo(fades, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.1, delay: 0.75 });
+      }
+      gsap.utils.toArray('[data-reveal]').forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, y: 44 }, {
+          opacity: 1, y: 0, duration: 1.05, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+      });
+    }
+
+    // Loop diagram: arc + step activation driven by scroll progress
+    const arc = document.querySelector('[data-loop-arc]');
+    const steps = Array.from(document.querySelectorAll('[data-loop-step]'));
+    const nodes = Array.from(document.querySelectorAll('[data-loop-node]'));
+    if (arc && steps.length) {
+      const C = 942.48;
+      steps.forEach((s) => { s.style.transition = 'opacity 0.45s ease'; s.style.opacity = '0.32'; });
+      nodes.forEach((n) => { n.style.transition = 'fill 0.4s ease'; });
+      window.ScrollTrigger.create({
+        trigger: '[data-loop-grid]',
+        start: 'top 55%',
+        end: 'bottom 60%',
+        onUpdate: (self) => {
+          const p = self.progress;
+          arc.style.strokeDashoffset = String(C * (1 - p));
+          const idx = Math.min(3, Math.floor(p * 4));
+          steps.forEach((s, i) => { s.style.opacity = i === idx ? '1' : '0.32'; });
+          nodes.forEach((n, i) => { n.setAttribute('fill', i <= idx ? '#C68B4E' : '#2A201A'); });
+        }
+      });
+    }
+
+    // Impact timeline: auto-play month 0 -> 12 the first time the chart scrolls into view,
+    // so the compounding effect demonstrates itself before the user grabs the handle.
+    window.ScrollTrigger.create({
+      trigger: '[data-impact-chart]',
+      start: 'top 82%',
+      once: true,
+      onEnter: () => {
+        if (this._dead || this._touched || this._reduced) return;
+        const proxy = { v: 0 };
+        this.setMonth(0);
+        this._introTw = gsap.to(proxy, {
+          v: 12, duration: 2.8, ease: 'power2.inOut', delay: 0.2,
+          onUpdate: () => { if (!this._dead && !this._touched) this.setMonth(proxy.v); }
+        });
+      }
+    });
+  }
+
+  initThree() {
+    const THREE = window.THREE;
+    const canvas = document.querySelector('[data-hero-canvas]');
+    if (!canvas) return;
+    const hero = canvas.parentElement;
+    this._hero = hero;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this._renderer = renderer;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 400);
+    camera.position.z = 85;
+
+    // --- Photoreal beans: green by default, click a bean to roast it (click again to reset) ---
+    const loader = new THREE.TextureLoader();
+    const greenTex = loader.load('assets/green-bean.png');
+    const roastTex = loader.load('assets/roasted-bean.png');
+
+    const count = 700;
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 240;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 130;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 110;
+    }
+    const roastProg = new Float32Array(count);   // animated 0..1 (0 = green, 1 = roasted)
+    const roastTarget = new Float32Array(count); // click toggles target per bean
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aRoast', new THREE.BufferAttribute(roastProg, 1));
+
+    const beanMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        tGreen: { value: greenTex },
+        tRoast: { value: roastTex },
+        uSize: { value: 4.2 },
+        uScale: { value: 400 },
+        uOpacity: { value: 0.92 }
+      },
+      vertexShader: [
+        'attribute float aRoast;',
+        'varying float vRoast;',
+        'uniform float uSize;',
+        'uniform float uScale;',
+        'void main() {',
+        '  vRoast = aRoast;',
+        '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+        '  float pulse = 1.0 + 0.55 * sin(clamp(aRoast, 0.0, 1.0) * 3.14159);',
+        '  gl_PointSize = uSize * pulse * (uScale / -mv.z);',
+        '  gl_Position = projectionMatrix * mv;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform sampler2D tGreen;',
+        'uniform sampler2D tRoast;',
+        'uniform float uOpacity;',
+        'varying float vRoast;',
+        'void main() {',
+        '  vec2 uv = vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y);',
+        '  vec4 g = texture2D(tGreen, uv);',
+        '  vec4 r = texture2D(tRoast, uv);',
+        '  vec4 col = mix(g, r, vRoast);',
+        '  if (col.a < 0.25) discard;',
+        '  gl_FragColor = vec4(col.rgb, col.a * uOpacity);',
+        '}'
+      ].join('\n')
+    });
+    const beans = new THREE.Points(geo, beanMat);
+    scene.add(beans);
+
+    // --- Impact location thumbnails (illustrative sample sites) ---
+    const locations = [
+      { name: 'Blue Mountains, Jamaica', cause: 'Trade school tools & stipends', goal: '$4,800', img: 'uploads/pasted-1781121880283-1.png' },
+      { name: 'Yirgacheffe, Ethiopia', cause: 'After-school homework program', goal: '$3,200', img: 'uploads/pasted-1781121735227-0.png' },
+      { name: 'Huila, Colombia', cause: "Women's shelter renovation", goal: '$5,500', img: 'uploads/pasted-1781121930003-1.png' },
+      { name: 'Antigua, Guatemala', cause: 'Shade-tree nursery & agronomy', goal: '$3,700', img: 'uploads/pasted-1781121826749-0.png' },
+      { name: 'Tarraz\u00FA, Costa Rica', cause: 'Sustainable farming training', goal: '$2,400', img: 'uploads/pasted-1781121782102-0.png' }
+    ];
+    const duos = [
+      ['#8A3A30', '#4A1813'], ['#A4453A', '#5E211B'], ['#B5793F', '#6A3D1C'], ['#7B2D26', '#3E120E']
+    ];
+    // first value is fx: a FRACTION of the visible half-width at the sprite's depth,
+    // resolved to world x in the resize handler so all cards stay in frame at any aspect
+    const bases = [
+      [-0.78, 18, -8], [-0.38, 30, 4], [0.08, 24, -14], [0.42, 30, 10], [0.75, 8, -6]
+    ];
+
+    const drawHeart = (x, cx, cy, s, color) => {
+      x.fillStyle = color;
+      x.beginPath();
+      x.moveTo(cx, cy + s * 0.9);
+      x.bezierCurveTo(cx - s * 1.1, cy + s * 0.15, cx - s * 0.7, cy - s * 0.8, cx, cy - s * 0.25);
+      x.bezierCurveTo(cx + s * 0.7, cy - s * 0.8, cx + s * 1.1, cy + s * 0.15, cx, cy + s * 0.9);
+      x.fill();
+    };
+
+    const makeThumbTex = (loc, i) => {
+      const S = 256, r = 44;
+      const c = document.createElement('canvas');
+      c.width = S; c.height = S;
+      const x = c.getContext('2d');
+      const tex = new THREE.CanvasTexture(c);
+      const duo = duos[i % duos.length];
+      const paint = (img) => {
+        x.clearRect(0, 0, S, S);
+        x.save();
+        x.beginPath();
+        if (x.roundRect) x.roundRect(3, 3, S - 6, S - 6, r); else x.rect(3, 3, S - 6, S - 6);
+        x.clip();
+        if (img) {
+          const k = Math.max(S / img.width, S / img.height);
+          const w = img.width * k, h = img.height * k;
+          x.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+          const g = x.createLinearGradient(0, S * 0.55, 0, S);
+          g.addColorStop(0, 'rgba(18,13,9,0)');
+          g.addColorStop(1, 'rgba(18,13,9,0.5)');
+          x.fillStyle = g;
+          x.fillRect(0, 0, S, S);
+        } else {
+          const g = x.createLinearGradient(0, 0, S, S);
+          g.addColorStop(0, duo[0]); g.addColorStop(1, duo[1]);
+          x.fillStyle = g;
+          x.fillRect(0, 0, S, S);
+          x.strokeStyle = 'rgba(243,237,226,0.09)';
+          x.lineWidth = 10;
+          for (let s = -S; s < S * 2; s += 34) {
+            x.beginPath(); x.moveTo(s, S + 16); x.lineTo(s + S + 16, 0); x.stroke();
+          }
+        }
+        x.fillStyle = 'rgba(123,45,38,0.92)';
+        x.beginPath(); x.arc(38, 38, 18, 0, Math.PI * 2); x.fill();
+        drawHeart(x, 38, 38, 10, 'rgba(243,237,226,0.95)');
+        x.restore();
+        x.beginPath();
+        if (x.roundRect) x.roundRect(6, 6, S - 12, S - 12, r - 3); else x.rect(6, 6, S - 12, S - 12);
+        x.strokeStyle = 'rgba(243,237,226,0.7)';
+        x.lineWidth = 6;
+        x.stroke();
+        tex.needsUpdate = true;
+      };
+      paint(null);
+      if (loc.img) {
+        const im = new Image();
+        im.onload = () => paint(im);
+        im.src = loc.img;
+      }
+      return tex;
+    };
+
+    const sprites = locations.map((loc, i) => {
+      const mat = new THREE.SpriteMaterial({ map: makeThumbTex(loc, i), transparent: true, opacity: 0.95, depthWrite: false });
+      const sp = new THREE.Sprite(mat);
+      const b = bases[i];
+      sp.userData = {
+        loc,
+        fx: b[0],
+        base: new THREE.Vector3(0, b[1], b[2]),
+        t: Math.random() * 100,
+        p: Math.random() * Math.PI * 2,
+        sx: 0.25 + Math.random() * 0.2,
+        sy: 0.2 + Math.random() * 0.2,
+        ax: 4 + Math.random() * 4,
+        ay: 3 + Math.random() * 3,
+        scale: 8.5 + Math.random() * 2.5
+      };
+      sp.position.copy(sp.userData.base);
+      sp.scale.set(sp.userData.scale, sp.userData.scale, 1);
+      scene.add(sp);
+      return sp;
+    });
+    this._sprites = sprites;
+    this._hovered = null;
+    this._ray = new THREE.Raycaster();
+
+    const tipEl = document.querySelector('[data-hero-tooltip]');
+    const tipTitle = document.querySelector('[data-tooltip-title]');
+    const tipSub = document.querySelector('[data-tooltip-sub]');
+
+    this._mouse = { x: 0, y: 0 };
+    this._onMove = (e) => {
+      const r = hero.getBoundingClientRect();
+      this._mouse.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      this._mouse.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      this._ray.setFromCamera({ x: this._mouse.x, y: -this._mouse.y }, camera);
+      const hits = this._ray.intersectObjects(sprites);
+      const h = hits.length ? hits[0].object : null;
+      let overBean = false;
+      if (!h) {
+        this._ray.params.Points = { threshold: 2.4 };
+        overBean = this._ray.intersectObject(beans).length > 0;
+      }
+      hero.style.cursor = (h || overBean) ? 'pointer' : '';
+      if (h !== this._hovered) {
+        this._hovered = h;
+        if (h && tipEl && tipTitle && tipSub) {
+          tipTitle.textContent = h.userData.loc.name;
+          tipSub.textContent = h.userData.loc.cause + ' \u2014 goal ' + h.userData.loc.goal;
+          tipEl.style.opacity = '1';
+        } else if (tipEl) {
+          tipEl.style.opacity = '0';
+        }
+      }
+    };
+    hero.addEventListener('pointermove', this._onMove);
+
+    this._onClick = (e) => {
+      if (e.target && e.target.closest && e.target.closest('a, button, input')) return;
+      const r = hero.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      this._ray.setFromCamera({ x: nx, y: -ny }, camera);
+      this._ray.params.Points = { threshold: 3 };
+      const hits = this._ray.intersectObject(beans);
+      if (hits.length) {
+        const i = hits[0].index;
+        roastTarget[i] = roastTarget[i] > 0.5 ? 0 : 1;
+      }
+    };
+    hero.addEventListener('click', this._onClick);
+
+    const size = () => {
+      const w = hero.clientWidth || 1, h = hero.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      beanMat.uniforms.uScale.value = h * 0.5;
+      sprites.forEach((s) => {
+        const d = s.userData;
+        const halfW = Math.tan(Math.PI / 6) * (85 - d.base.z) * camera.aspect;
+        d.base.x = d.fx * Math.max(halfW - 14, 10);
+      });
+    };
+    size();
+    this._onResize = size;
+    window.addEventListener('resize', size);
+
+    const clock = new THREE.Clock();
+    const tick = () => {
+      if (this._dead) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      beans.rotation.y = t * 0.02;
+      beans.rotation.x = Math.sin(t * 0.11) * 0.05;
+      beans.position.y = Math.sin(t * 0.18) * 2.2;
+
+      // animate green -> roasted crossfade per bean
+      let roastDirty = false;
+      for (let i = 0; i < count; i++) {
+        const tgt = roastTarget[i], cur = roastProg[i];
+        if (cur !== tgt) {
+          const step = dt * 2.2;
+          roastProg[i] = tgt > cur ? Math.min(tgt, cur + step) : Math.max(tgt, cur - step);
+          roastDirty = true;
+        }
+      }
+      if (roastDirty) geo.attributes.aRoast.needsUpdate = true;
+
+      sprites.forEach((s) => {
+        const d = s.userData;
+        if (s !== this._hovered) {
+          d.t += dt;
+          s.position.set(
+            d.base.x + Math.sin(d.t * d.sx + d.p) * d.ax,
+            d.base.y + Math.cos(d.t * d.sy + d.p) * d.ay,
+            d.base.z + Math.sin(d.t * 0.3 + d.p) * 4
+          );
+        }
+        const target = s === this._hovered ? d.scale * 1.55 : d.scale;
+        s.scale.x += (target - s.scale.x) * 0.12;
+        s.scale.y += (target - s.scale.y) * 0.12;
+      });
+
+      camera.position.x += (this._mouse.x * 7 - camera.position.x) * 0.04;
+      camera.position.y += (-this._mouse.y * 4 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+
+      if (this._hovered && tipEl) {
+        const v = this._hovered.position.clone().project(camera);
+        const w = hero.clientWidth, hgt = hero.clientHeight;
+        const sx = (v.x + 1) / 2 * w;
+        const sy = (1 - (v.y + 1) / 2) * hgt;
+        const off = this._hovered.scale.y * 3.2;
+        const flip = (sy - off) < 170;
+        tipEl.style.transform = flip ? 'translate(-50%, 18%)' : 'translate(-50%, -118%)';
+        tipEl.style.top = (flip ? sy + off : sy - off) + 'px';
+        tipEl.style.left = Math.max(150, Math.min(w - 150, sx)) + 'px';
+      }
+
+      renderer.render(scene, camera);
+      this._raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
+  renderVals() {
+    const vals = {
+      cart: this.state.cart,
+      subscribed: this.state.subscribed,
+      notSubscribed: !this.state.subscribed,
+      subscribe: () => this.setState({ subscribed: true }),
+      addToCart: () => this.setState((s) => ({ cart: s.cart + 1 }))
+    };
+    for (let i = 0; i < 5; i++) {
+      vals['faqOpen' + i] = this.state.faqOpen === i;
+      vals['faqSym' + i] = this.state.faqOpen === i ? '−' : '+';
+      vals['faqToggle' + i] = () => this.setState((s) => ({ faqOpen: s.faqOpen === i ? -1 : i }));
+    }
+
+    // ---- Impact timeline (Nº 05) ----
+    const m = this.state.month;
+    const MS = this._milestones();
+
+    let full = 'M' + this._cx(0).toFixed(1) + ' ' + this._cy(0).toFixed(1);
+    for (let k = 1; k <= 72; k++) full += ' L' + this._cx(k / 2).toFixed(1) + ' ' + this._cy(k / 2).toFixed(1);
+    vals.curveFullD = full;
+
+    let prog = 'M' + this._cx(0).toFixed(1) + ' ' + this._cy(0).toFixed(1);
+    for (let k = 1; k <= Math.floor(m * 2); k++) prog += ' L' + this._cx(k / 2).toFixed(1) + ' ' + this._cy(k / 2).toFixed(1);
+    prog += ' L' + this._cx(m).toFixed(1) + ' ' + this._cy(m).toFixed(1);
+    vals.curveProgD = prog;
+
+    const hx = +this._cx(m).toFixed(1), hy = +this._cy(m).toFixed(1);
+    vals.hx = hx;
+    vals.hy = hy;
+    vals.areaD = prog + ' L' + hx + ' 360 L20 360 Z';
+
+    vals.chartMilestones = MS.map((ms, i) => ({
+      x: +this._cx(ms.m).toFixed(1),
+      y: +this._cy(ms.m).toFixed(1),
+      r: (this.state.tipOn && this.state.tipIdx === i) ? 8 : 5.5,
+      fill: m >= ms.m - 0.01 ? '#7B2D26' : '#FBF7EF'
+    }));
+
+    vals.month = m;
+    vals.showHint = !this.state.touched;
+
+    const R = this._R(m);
+    vals.statMoney = this._fmt(R);
+    vals.statBags = Math.round(this._Rp(m) / 6.5).toLocaleString('en-US');
+    vals.statProjects = String(Math.floor(R / 3600));
+    vals.statUpdates = String(Math.round(m * 4.3333));
+
+    const yr = Math.min(3, Math.floor(m / 12) + 1);
+    vals.readoutMonth = 'Month ' + Math.round(m);
+    vals.readoutSub = 'YEAR ' + yr + ' · ' + ['SEED', 'GROW', 'COMPOUND'][yr - 1] + ' — ≈ ' + this._fmt(this._Rp(m)) + ' / MO FLOWING HOME';
+
+    const tip = MS[this.state.tipIdx] || MS[0];
+    const ty = this._cy(tip.m);
+    vals.tipBg = "url('" + encodeURI(tip.img) + "')";
+    vals.tipKicker = 'MONTH ' + String(tip.m).padStart(2, '0') + ' — ' + tip.tag;
+    vals.tipTitle = tip.title;
+    vals.tipSub = tip.sub;
+    vals.tipMoney = this._fmt(this._R(tip.m)) + ' REINVESTED TO DATE';
+    vals.tipOpacity = this.state.tipOn ? 1 : 0;
+    vals.tipLeft = Math.max(16, Math.min(84, this._cx(tip.m) / 10)) + '%';
+    vals.tipTop = (ty / 4) + '%';
+    vals.tipTransform = ty < 195 ? 'translate(-50%, 26px)' : 'translate(-50%, -100%) translateY(-20px)';
+
+    vals.onSlide = (e) => { this._touch(); this.setMonth(parseFloat(e.target.value)); };
+    vals.onGrab = () => this._touch();
+    vals.onRelease = () => {
+      const mm = this.state.month;
+      let near = -1, best = 1.6;
+      MS.forEach((ms, i) => { const d = Math.abs(ms.m - mm); if (d < best) { best = d; near = i; } });
+      if (near >= 0 && Math.abs(MS[near].m - mm) > 0.01) this._snapTo(MS[near].m);
+    };
+
+    return vals;
+  }
+}
+
+</script>
+</body>
+</html>
